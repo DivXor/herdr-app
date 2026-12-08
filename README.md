@@ -2,6 +2,15 @@
 
 Herdr is a desktop app for terminals and coding agents. Keep work in spaces, see which agents need you, and leave terminals running when you close the window.
 
+> **This is a fork.** `DivXor/herdr-app` is a private fork of
+> [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) for internal
+> distribution where nothing may leave the machine. It ships without
+> telemetry, feedback collection, update checks, and self-updates: the app
+> never contacts a server on its own. App updates come from your own
+> packaging; herdr-core updates only when you run them. See
+> [FORK.md](FORK.md) for the exact differences and how upstream updates are
+> pulled while keeping them stripped.
+
 ## Install
 
 ### Linux and macOS

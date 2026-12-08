@@ -6,6 +6,17 @@ maintains it.
 
 If AGENTS.local.md exists, read it too: the maintainer's local rules.
 
+## This fork
+
+This checkout is `DivXor/herdr-app`, a stripped fork of
+[herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) (`upstream`),
+not upstream itself: the app makes no telemetry, feedback, update-check, or
+self-update calls, and nothing leaves the machine except what a person
+explicitly runs. Keep that true. When asked to pull upstream updates,
+follow [FORK.md](FORK.md): merge `upstream/master`, strip anything upstream
+adds or re-adds (it grows update machinery again), verify with FORK.md's
+greps, and run the tests before pushing.
+
 ## Compatibility
 
 Preserve compatibility with released versions and installed user data.
