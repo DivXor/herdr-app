@@ -83,8 +83,9 @@ Expected after a correct pull:
 - `telemetry`/`feedback` hits: only prose saying they are absent (docs
   above), `defaults/mods/sheet-side/agents.js`, and this file.
 - URL/curl hits: only `src/setup.rs`, `src/core_bin.rs`, `src/wsl.rs` (the
-  user-invoked core installer) and localhost/example test fixtures
-  (`src/links.rs`, `src/mods.rs`).
+  user-invoked core installer), the notes-media URLs parsed in
+  `src/update_notes.rs` (they map to already-local cache files; nothing is
+  fetched), and test fixtures (`src/links.rs`, `src/mods.rs`, `src/vt.rs`).
 - The diff against upstream/master: only the stripped areas and docs.
 
 Then build and run the tests (see the main `AGENTS.md`) and push `master`
