@@ -2,6 +2,15 @@
 
 Herdr is a desktop app for terminals and coding agents. Keep work in spaces, see which agents need you, and leave terminals running when you close the window.
 
+> **This is a fork.** `DivXor/herdr-app` is a private fork of
+> [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) for internal
+> distribution where nothing may leave the machine. It ships without
+> telemetry, feedback collection, update checks, and self-updates: the app
+> never contacts a server on its own. App updates come from your own
+> packaging; herdr-core updates only when you run them. See
+> [FORK.md](FORK.md) for the exact differences and how upstream updates are
+> pulled while keeping them stripped.
+
 ## Install
 
 ### Linux and macOS
@@ -91,11 +100,10 @@ Linux and Windows keep Ctrl+A for the shell; bind `terminal.select_all` in `keys
 
 ## Updates and privacy
 
-Installed releases check for updates in the background and download a new app beside the running one. It takes over when you quit and reopen, or choose the update action. Your terminals keep running in the core.
-Settings → Updates shows what is available. What's New opens after an update; you can open it again from the command palette.
-Builds from source do not update themselves.
+This build never checks a release server, downloads updates, collects usage data, or installs a new version of itself: no phone-home. App updates come from your own packaging, the same way the first install did.
+herdr-core is updated only when you ask for it, and your terminals keep running through it.
+What's New opens after an update; you can open it again from the command palette.
 
-Usage telemetry is on by default in releases. Turn it off in Settings → Privacy.
 Mods are trusted code, not sandboxed extensions. Read [security and privacy](docs/security.md) before installing someone else's mod.
 
 ## For agents

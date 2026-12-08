@@ -20,9 +20,10 @@ prints the built-in command list even without an open window. Do not launch bare
 signal or restart the person's app or core. A window closing does not kill
 its terminals.
 
-`app.check_updates` checks for newer releases. Settings reports "Up to date"
-only after a successful check; on failure, check the connection and retry.
-Package-managed cores are checked but updated through their package manager.
+This build never checks a release server, never downloads anything, and never
+installs a new version of itself: app updates come from the person's own
+packaging. herdr-core is updated only when the person asks for it;
+package-managed cores stay with their package manager.
 Dismiss a core update error with its × or `overlay.close {id:"core-update-error"}`;
 it stays dismissed until the error changes or the update recovers.
 
@@ -136,8 +137,7 @@ then the current environment stays active. If the selected distribution lacks
 herdr-core, Setup offers to install it there. Herdr keeps WSL running after
 closing the window. Switching environments lets the old distro stop.
 `app.restart` saves layout
-documents before relaunching and keeps terminals running; `app.update` requires
-a downloaded update. Local folders, shells, and commands use that distribution,
+documents before relaunching and keeps terminals running. Local folders, shells, and commands use that distribution,
 while the app home stays on Windows.
 
 A terminal started with hc opts into the window with `herdr.space=<id>`.
@@ -253,9 +253,6 @@ capture or permissions. It needs a running window that has drawn a frame;
 `HERDR_APP_HOME` selects the window, as for `status`.
 
 ## Problems and safety
-
-If Herdr misbehaves, `herdr-app feedback "<what happened>"` drafts a report.
-The person reviews and sends it; it does not silently send feedback.
 
 Never experiment with pointer/key automation on the person's real display.
 When developing the app on Linux, its `scripts/sandbox` provides an isolated

@@ -531,15 +531,6 @@ Show what this release brought (it opens once by itself after an update).
 
 No arguments.
 
-## `app.feedback`
-
-Draft feedback for the person to review and send (from: person or agent).
-
-| Argument | Required |
-|---|---|
-| `message` | no |
-| `from` | no |
-
 ## `app.palette`
 
 Toggle the command palette: every command by name, with its key; calling again closes it.
@@ -548,17 +539,11 @@ No arguments.
 
 ## `app.settings`
 
-Open Settings. Sections are look, machines, alerts, updates, privacy, and keyboard (macOS only).
+Open Settings. Sections are look, machines, alerts, updates, and keyboard (macOS only).
 
 | Argument | Required |
 |---|---|
 | `section` | no |
-
-## `app.check_updates`
-
-Look for a newer Herdr and herdr-core now.
-
-No arguments.
 
 ## `app.update_core`
 
@@ -598,15 +583,9 @@ Back to normal size.
 
 No arguments.
 
-## `app.update`
-
-Restart into the update Herdr downloaded (your terminals keep running).
-
-No arguments.
-
 ## `app.restart`
 
-Restart Herdr without requiring a downloaded update (your terminals keep running).
+Restart Herdr (your terminals keep running).
 
 No arguments.
 
