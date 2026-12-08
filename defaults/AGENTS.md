@@ -888,12 +888,11 @@ The main ones:
   `layout.reset {name?}` (reset a shipped layout and its clicks),
   `layout.clone {name, as?}` (duplicate, then switch; default `<name>-copy`).
 - App: `mod.clone {name, as?}` (duplicate; default `<name>-copy`), `mod.open {name}` (again: closes it), `overlay.close {id?}`, `app.help` (again: closes it), `app.palette` (again: closes it), `app.settings {section?}`
-  (sections: `look`, `machines`, `alerts`, `updates`, `privacy`, and `keyboard` on macOS; Machines lists, updates, renames and removes ssh machines; settings edit the same files you do).
-  `app.check_updates` (only a successful check reports Up to date; a failed check clears the checked time and can be retried), `app.update_core` (a newer herdr-core of this generation, terminals kept;
-  never one a package manager owns), `app.welcome`, `app.whats_new`, `app.feedback {message?, from?}` (from `"person"` or `"agent"`; opens a review window, where the person can paste up to 3 screenshots; never sends until the person clicks Send), `app.reset`,
+  (sections: `look`, `machines`, `alerts`, `updates`, and `keyboard` on macOS; Machines lists, updates, renames and removes ssh machines; settings edit the same files you do).
+  `app.update_core` (a newer herdr-core of this generation, terminals kept;
+  never one a package manager owns), `app.welcome`, `app.whats_new`, `app.reset`,
   `app.theme {name}`, `app.zoom_in`, `app.zoom_out`, `app.zoom_reset`,
-  `app.update` (restart into a downloaded update),
-  `app.restart` (save layout documents and restart without requiring an update;
+  `app.restart` (save layout documents and restart;
   terminals keep running).
   Add machine lists all named ssh-config hosts in a scrollable list. Machines
   that need a password, a new host key or herdr-core installed show what to run
@@ -986,24 +985,21 @@ What's about the user, never a look:
   precedence as fonts.
 - `appearance`: `"light"` or `"dark"` always; absent, the system's. A layout
   with a light and a dark theme shows the matching one.
-- Updates: an installed app downloads them by itself and offers Restart and
-  What changed. If the app crashes or is killed with a verified newer update
-  waiting, the next launch installs it before opening a window. The first
-  start after an app update also updates herdr-core
-  to the latest release of the same generation, keeping terminals running.
-  Package-managed cores stay with their package manager; Settings shows available releases.
+- Updates: the app never checks a release server, never downloads anything,
+  and never installs a new version of itself: app updates come from your own
+  packaging, the same way the first install did. herdr-core is updated only when
+  you ask for it (`app.update_core`), keeping terminals running.
+  Package-managed cores stay with their package manager.
   A core update error can be dismissed with its × or `overlay.close {id:"core-update-error"}`
   until the error changes or the update recovers.
-  Settings → Updates keeps app and core actions together;
-  its What's new button opens the waiting update's release range, or this
-  version's notes, in the What's new window. Reading never clears the waiting-update dot.
+  Settings → Updates keeps app and core information together;
+  its What's new button opens this version's notes
+  in the What's new window. Reading never clears the waiting-update dot.
   Rare spotlight releases open What’s new after restart, once; otherwise a
-  quiet Updated pill lasts for that launch. A build from source never updates.
-  Curated notes come from the bundled root `CHANGELOG.md`; remote notes and
-  media are optional. `update-notes.json` records the last successful app
-  version and presented spotlights; `update-notes-cache.md` caches remote
-  notes; `update-notes-media/` caches HTTPS images (including animated WebP clips),
-  referenced below its item in the changelog as `![label](https://...)`.
+  quiet Updated pill lasts for that launch.
+  Curated notes come from the bundled root `CHANGELOG.md`.
+  `update-notes.json` records the last successful app
+  version and presented spotlights; `update-notes-media/` holds release images.
   Each version uses `### New` with `- **Headline.** detail` highlights and
   `### Fixed` with short bullet items. Unsectioned bullets are plain items.
   Notes expose `items` with `headline`, `detail`, `fixed`, and cached `media`
@@ -1012,8 +1008,8 @@ What's about the user, never a look:
   For local release-media previews only, launch with
   `HERDR_NOTES_MEDIA_DIR=/var/tmp/herdr-notes-media`: URLs under
   `https://media.herdr.dev/<version>/<scene>.webp` use that directory's
-  `<version>/<scene>.webp` instead of downloading. Without the variable,
-  media uses the normal HTTPS cache.
+  `<version>/<scene>.webp`. Without the variable,
+  media shows only what is already in `update-notes-media/`.
   Mods use `updates().notes` and `presentUpdateNotes([version])` only
   for spotlight entries actually shown expanded, not collapsed headlines.
   macOS releases require Apple Silicon; Intel Macs must build from source.
@@ -1056,14 +1052,6 @@ What's about the user, never a look:
   pane's right edge (default `true`). It shows only when the pane has
   scrollback — never on the alternate screen (editors, pagers) — and
   drags to move through it.
-- `telemetry`: `false` stops anonymous usage data and deletes what wasn't
-  sent (on when absent; Settings → Privacy shows each report word for
-  word, and `telemetry()` in mods). Once a day the app sends counts:
-  version, OS, which known agents ran, how many spaces, tabs and
-  terminals, which layouts, shipped mods and commands were used. Never
-  terminal content, names of files, folders, spaces or the person's own
-  mods; nothing from herdr-core. `DO_NOT_TRACK=1` or `HERDR_TELEMETRY=0`
-  turns it off for one run. A build from source never sends.
 
 ## Programs: `programs.json`
 
@@ -1337,8 +1325,7 @@ definite height from their container: a `flex_1()` chain with no explicit
 plain scroll area and the virtual-list pair; `list` and `uniform_list` keep
 their own position, so pair a `Scrollbar` of the same id instead.
 `.on_drop((event, cx) => …)` on a plain layout element receives external files as
-`event.paths` (absolute paths). The feedback form accepts dropped images with
-the same limits, previews and removal as picked images.
+`event.paths` (absolute paths).
 `.id("file-row").drag_paths([absolutePath], { on: machine })` makes a plain layout
 element a file/folder drag source for terminals. Omit `on` (or use null)
 for local paths; remote paths retain their source machine. Ordinary clicks
